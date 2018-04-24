@@ -1,3 +1,4 @@
+```
 yum install -y nfs-utils
 mkdir /var/nfsshare
 mkdir /var/nfsshare/devstuff
@@ -21,5 +22,5 @@ echo "/var/nfsshare/home_dirs *(rw,sync,no_all_squash)
 systemctl restart nfs-server
 #install net tools to get ifconfig
 yum -y install net-tools
-
+```
 # use ifconfig to find your IP address, you will use this for the client.
