@@ -14,8 +14,8 @@ Then make a mount point for the 'testing' nfs share
 ```
 mkdir /mnt/test 
 ```
-When you're done, echo your mount/share configuration into the fstab file, which will mount the share on reboot:
-
+When you're done, echo your mount/share configuration into the fstab file, which will mount the share on reboot.
+NOTE: you should use _your_ NFS server ip address not 10.128.0.4.
 ```
 echo "10.128.0.4:/var/nfsshare/testing        /mnt/test       nfs     defaults 0 0" >> /etc/fstab
 ```
