@@ -16,7 +16,7 @@ Then chmod with open permissions for testing purposes.  Note, if you're worried 
 ```
 chmod -R 777 /var/nfsshare/
 ```
-Next, we'll enable and start a number of nfs services.  Note, rcpbind and a few other services are not strictly necessary for nfs4, I'm throwing them in there because they won't hurt and you'll need them if you ever run a lower version.
+Next, we'll enable and start a number of nfs services.  Note, rcpbind and a few other services are not strictly necessary for nfs4, I'm throwing them in there because they won't hurt and you'll need them to verify the NFS shares using `showmount`
 
 ```
 systemctl enable rpcbind
