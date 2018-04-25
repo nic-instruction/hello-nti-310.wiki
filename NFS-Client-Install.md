@@ -16,6 +16,7 @@ mkdir /mnt/test
 ```
 When you're done, echo your mount/share configuration into the fstab file, which will mount the share on reboot:
 
+```
 echo "10.128.0.4:/var/nfsshare/testing        /mnt/test       nfs     defaults 0 0" >> /etc/fstab
 ```
 When you're done, execute a `mount -a` to mount all the shares in your fstab file.  
