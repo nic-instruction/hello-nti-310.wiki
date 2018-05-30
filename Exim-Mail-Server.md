@@ -33,3 +33,22 @@ When you're done, start exim: `systemctl start exim` and then make sure it's run
 
 If it is not running, pay attention to the error, it should give you a line number where your configuration isn't working.  If it is a line you added, take it out.  You can also use `sdiff exim.conf exim.conf.orig` to see where you have changed the file.
 
+When you have exim running, configure and start dovecot, per the tutorial.
+
+
+To test: `echo "test" | /usr/sbin/exim -v nicolebade@mydomain.com`  where nicolebade@mydomain.com is your gcloud user, you should see exam working to deliver the message.   It won't go through because of port blockage, but you'll be able to see it in the output of your command.  
+
+if you tail `/var/log/exim/main.log` you should see the mail attempting to be sent and timing out:
+
+```
+018-05-30 21:52:31 1fO91D-0000aA-5q == nicolebade@localhost R=localuser T=local_delivery def
+er (-1): maildir_format requires "directory" to be specified for the local_delivery transport
+2018-05-30 21:52:46 1fO8xL-0000ZL-MH H=mail.mydomain.com [65.254.254.52] Connection timed out
+2018-05-30 21:52:47 1fO8tF-0000XZ-UR H=mail.mydomain.com [65.254.254.53] Connection timed out
+2018-05-30 21:53:03 1fO8xd-0000ZR-Ec H=mail.mydomain.com [65.254.254.51] Connection timed out
+2018-05-30 21:54:53 1fO8xL-0000ZL-MH H=mail.mydomain.com [65.254.254.51] Connection timed out
+2018-05-30 21:54:54 1fO8tF-0000XZ-UR H=mail.mydomain.com [65.254.254.54] Connection timed out
+2018-05-30 21:54:54 1fO8tF-0000XZ-UR == nicolebade@mydomain.com R=dnslookup T=remote_smtp def
+er (110): Connection timed out
+2018-05-30 21:55:11 1fO8xd-0000ZR-Ec H=mail.mydomain.com [65.254.254.54] Connection timed out
+```
