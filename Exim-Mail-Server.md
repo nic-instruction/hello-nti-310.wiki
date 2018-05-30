@@ -52,3 +52,5 @@ er (-1): maildir_format requires "directory" to be specified for the local_deliv
 er (110): Connection timed out
 2018-05-30 21:55:11 1fO8xd-0000ZR-Ec H=mail.mydomain.com [65.254.254.54] Connection timed out
 ```
+
+Complete this assignment by automating your build of the mail server.  If you need help, don't hesitate to ask.  Note that "wgeting" exim and dovecot config files is fine to complete the configuration.
