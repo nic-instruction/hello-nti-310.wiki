@@ -59,3 +59,5 @@ uidnumber: 1010
 userpassword: {SSHA}X2xbpK6WT4ERPxVUFNgDLH6g6CTzYzKQ
 
 ```
+
+I can now import this LDIF by saving it as aretha.ldif and using the command `ldapadd -x -W -D "cn=ldapadm,dc=nti310,dc=local" -f aretha.ldif -y /root/ldap_admin_pass`
