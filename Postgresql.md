@@ -4,7 +4,7 @@ For reference: [https://www.postgresqltutorial.com/postgresql-select/](https://w
 
 Let's start with a very simple query that displays all the data in the table:
 
-`SELECT *  FROM "public".”example";`
+`SELECT *  FROM "public"."example";`
 
 Now let's say we just wanted to display the first name of everyone in the example table:
 
